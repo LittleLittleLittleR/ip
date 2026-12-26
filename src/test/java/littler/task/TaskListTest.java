@@ -268,6 +268,25 @@ public class TaskListTest {
         assertEquals("no priority", sorted.get(3).getName());
     }
 
+    @Test
+    public void getSortedByPriority_multipleTasksWithoutPriority_keepsThemLastInOriginalOrder() {
+        TaskList tasks = new TaskList();
+        Todo high = new Todo("high task");
+        high.setPriority(PriorityLevel.HIGH);
+
+        tasks.add(new Todo("first unset"));
+        tasks.add(new Todo("second unset"));
+        tasks.add(high);
+
+        for (boolean isDescending : new boolean[] {true, false}) {
+            ArrayList<Task> sorted = tasks.getSortedByPriority(isDescending);
+
+            assertEquals("high task", sorted.get(0).getName());
+            assertEquals("first unset", sorted.get(1).getName());
+            assertEquals("second unset", sorted.get(2).getName());
+        }
+    }
+
     // ---- getSortedByDate ----
 
     @Test

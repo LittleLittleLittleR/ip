@@ -22,3 +22,7 @@ text-ui-test/EXPECTED-UNIX.TXT
 *.class
 data
 *.txt
+
+# Local environment files, which may hold secrets
+.env
+.env.*

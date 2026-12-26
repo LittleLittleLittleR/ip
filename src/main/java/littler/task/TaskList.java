@@ -308,13 +308,12 @@ public class TaskList {
      * @return a new sorted ArrayList of tasks
      */
     public ArrayList<Task> getSortedByPriority(boolean isDescending) {
-        Comparator<Task> byOrdinal = Comparator.comparingInt(task -> task.getPriority().ordinal());
-        if (isDescending) {
-            byOrdinal = byOrdinal.reversed();
-        }
-        Comparator<Task> nullsLast = Comparator.comparing(task -> task.getPriority() == null);
+        Comparator<PriorityLevel> byLevel = isDescending
+            ? Comparator.reverseOrder()
+            : Comparator.naturalOrder();
+        // nullsLast also handles two unprioritized tasks, which byLevel alone cannot compare
         return tasks.stream()
-            .sorted(nullsLast.thenComparing(byOrdinal))
+            .sorted(Comparator.comparing(Task::getPriority, Comparator.nullsLast(byLevel)))
             .collect(Collectors.toCollection(ArrayList::new));
     }
 

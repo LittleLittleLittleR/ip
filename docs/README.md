@@ -248,6 +248,6 @@ Closes LittleR after a short delay.
 
 ### Data Storage
 
-LittleR saves your tasks automatically to `./data/littler.txt` after every change — no manual saving needed. The file is created on first run if it does not exist.
+LittleR saves your tasks automatically to `./data/littler.txt` after every change — no manual saving needed. The file is created when you add your first task.
 
-> Do not edit the data file manually. Corrupted lines are skipped on load with a warning, but edits may cause data loss.
+> Do not edit the data file manually. If parts of it cannot be read, LittleR loads what it can, shows a warning at startup, and keeps a copy of the original file next to it (e.g. `littler.txt.backup1`).

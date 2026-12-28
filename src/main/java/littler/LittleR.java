@@ -31,6 +31,9 @@ public class LittleR {
 
     private final Storage storage;
     private final TaskList tasks;
+    private final String startupWarning;
+    /** Stays true after a failed save, so that the next command tries again. */
+    private boolean hasUnsavedChanges;
 
     /**
      * Constructs a new LittleR application instance and initializes the storage,
@@ -42,13 +45,25 @@ public class LittleR {
         storage = new Storage(filePath);
 
         ArrayList<Task> loadedTasks;
+        String warning;
         try {
             loadedTasks = storage.load();
+            warning = storage.getLoadWarning();
         } catch (LittleRException e) {
-            System.err.println(UI.error("Could not load tasks: " + e.getMessage()));
+            warning = e.getMessage();
             loadedTasks = new ArrayList<>();
         }
+        startupWarning = warning.isEmpty() ? "" : UI.error(warning);
         tasks = new TaskList(loadedTasks);
+    }
+
+    /**
+     * Returns a message about any problem found while loading the save file.
+     *
+     * @return the formatted message to show at startup, or an empty string if there was no problem
+     */
+    public String getStartupWarning() {
+        return startupWarning;
     }
 
     /**
@@ -164,10 +179,16 @@ public class LittleR {
             if (preCommandSnapshot != null) {
                 tasks.setUndoSnapshot(preCommandSnapshot);
             }
+            if (preCommandSnapshot != null || command == Command.UNDO) {
+                hasUnsavedChanges = true;
+            }
         } catch (LittleRException e) {
             output.append(UI.error(e.getMessage()));
         }
-        output.append(saveQuietly());
+        // Without changes nothing is written, so viewing tasks can never damage the save file
+        if (hasUnsavedChanges) {
+            output.append(saveQuietly());
+        }
         return output.toString();
     }
 
@@ -178,6 +199,7 @@ public class LittleR {
     private String saveQuietly() {
         try {
             storage.save(tasks.getTasks());
+            hasUnsavedChanges = false;
             return "";
         } catch (LittleRException e) {
             return UI.error("Could not save: " + e.getMessage());

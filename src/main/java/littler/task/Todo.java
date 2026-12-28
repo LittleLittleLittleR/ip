@@ -44,7 +44,7 @@ public class Todo extends Task {
     public String toFileString() {
         return TYPE_CODE + " | "
             + (super.isMarked() ? "1" : "0") + " | "
-            + super.getName()
+            + FieldEscaper.escape(super.getName())
             + getPriorityStorageSuffix()
             + getTagsStorageSuffix();
     }

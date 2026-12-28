@@ -87,7 +87,7 @@ public class Event extends Task implements Schedulable {
     public String toFileString() {
         return TYPE_CODE + " | "
             + (super.isMarked() ? "1" : "0") + " | "
-            + super.getName() + " | "
+            + FieldEscaper.escape(super.getName()) + " | "
             + StringDateTimeConverter.toStorageString(startDateTime) + " | "
             + StringDateTimeConverter.toStorageString(endDateTime)
             + getPriorityStorageSuffix()

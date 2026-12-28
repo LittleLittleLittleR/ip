@@ -61,6 +61,9 @@ public class MainWindow extends AnchorPane {
         banner.setWrapText(false);
         dialogContainer.getChildren().add(banner);
         dialogContainer.getChildren().add(DialogBox.getLittleRDialog(UI.welcome(), littleRImage));
+        if (!littleR.getStartupWarning().isEmpty()) {
+            dialogContainer.getChildren().add(DialogBox.getLittleRDialog(littleR.getStartupWarning(), littleRImage));
+        }
     }
 
     /**

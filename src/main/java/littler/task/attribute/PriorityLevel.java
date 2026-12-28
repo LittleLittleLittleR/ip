@@ -44,7 +44,13 @@ public enum PriorityLevel {
         return STORAGE_PREFIX + level.name();
     }
 
+    /**
+     * Converts a storage-format priority field back to its PriorityLevel.
+     *
+     * @param field the storage-format field, e.g. "PRIORITY:HIGH"
+     * @return the matching PriorityLevel, or null if the level is not recognized
+     */
     public static PriorityLevel fromStorageField(String field) {
-        return PriorityLevel.valueOf(field.substring(STORAGE_PREFIX.length()));
+        return fromInput(field.substring(STORAGE_PREFIX.length()));
     }
 }

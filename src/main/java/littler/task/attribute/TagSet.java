@@ -6,6 +6,8 @@ import java.util.Optional;
 import java.util.Set;
 import java.util.stream.Collectors;
 
+import littler.task.FieldEscaper;
+
 /**
  * Represents the set of tags attached to a task, handling tag normalization
  * and the storage/display formatting of the whole set.
@@ -79,7 +81,8 @@ public final class TagSet {
      * @return " | tag1,tag2" if any tags are present, or "" if the set is empty
      */
     public String toStorageString() {
-        return tags.isEmpty() ? "" : " | " + STORAGE_PREFIX + String.join(STORAGE_DELIMITER, tags);
+        return tags.isEmpty() ? "" : " | " + STORAGE_PREFIX
+            + FieldEscaper.escape(String.join(STORAGE_DELIMITER, tags));
     }
 
     /**
@@ -101,7 +104,8 @@ public final class TagSet {
      */
     public static TagSet fromStorageString(String field) {
         TagSet result = new TagSet();
-        for (String tag : field.substring(STORAGE_PREFIX.length()).split(STORAGE_DELIMITER)) {
+        String storedTags = FieldEscaper.unescape(field.substring(STORAGE_PREFIX.length()));
+        for (String tag : storedTags.split(STORAGE_DELIMITER)) {
             result.add(tag);
         }
         return result;

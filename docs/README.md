@@ -1,253 +1,271 @@
 # LittleR User Guide
 
-**LittleR** is a task manager chatbot with a chat-style GUI. Type commands to manage your to-dos,
-deadlines, and events — with support for priorities, tags, sorting, and more.
+**LittleR** is a desktop task manager you control by typing in a chat window. It keeps track of your to-dos,
+deadlines and events, with priorities, tags, sorting and search. Your tasks stay on your own computer.
 
 ![LittleR UI](Ui.png)
 
----
-
-## Quick Start
-
-1. Ensure you have **Java 25** installed.
-2. Download `LittleR.jar` from the [latest release](../../releases).
-3. Open a terminal, navigate to the folder containing the JAR, and run: `java -jar LittleR.jar`
-4. Type a command and press **Enter** or click **Send**.
-5. Type `help` at any time to see all available commands in the app.
+**Contents:** [Quick start](#quick-start) · [Reading the task list](#reading-the-task-list) ·
+[Command summary](#command-summary) · [Dates and times](#dates-and-times) · [Features](#features) ·
+[Your data](#your-data) · [Problems and answers](#problems-and-answers)
 
 ---
 
-## Date & Time Formats
+## Quick start
 
-These formats are accepted wherever a date or datetime is required:
+1. Install **Java 25**. To check, run `java -version` in a terminal.
+2. Download `LittleR.jar` from the [latest release](https://github.com/LittleLittleLittleR/ip/releases/latest).
+3. Open a terminal in the folder containing the JAR and run `java -jar LittleR.jar`.
+4. Type a command, then press **Enter** or click **Send**. Try these one at a time:
 
-| Format               | Example                      | Notes                                                |
-| -------------------- | ---------------------------- | ---------------------------------------------------- |
-| `d-M-yyyy`         | `6-8-2026`                 | Day-Month-Year                                       |
-| `yyyy-M-d`         | `2026-8-6`                 | Year-Month-Day                                       |
-| Weekday abbreviation | `Mon`, `Tue`, `Wed` … | Resolves to the**next** occurrence of that day |
+   ```
+   todo Buy groceries
+   deadline Submit report /by Fri 2359
+   list
+   mark 1
+   ```
 
-Append a 24-hour time (`HHmm`) to any date format to include a time: `6-8-2026 1400` → 6 Aug 2026, 2:00 PM
+5. Type `help` at any time to see all commands, and `bye` to exit.
 
 ---
 
-## Command Summary
+## Reading the task list
 
-Most commands have a **short form** shown in `[brackets]`. Both forms work identically.
+```
+2. [D][X] Submit report (due: 2027-01-14 23:59) [high] #work
+```
 
-| Command                                          | Short  | Description                               |
-| ------------------------------------------------ | ------ | ----------------------------------------- |
-| `list`                                         | `l`  | List all tasks                            |
-| `todo <desc>`                                  | `t`  | Add a to-do                               |
-| `deadline <desc> /by <datetime>`               | `dl` | Add a deadline                            |
-| `event <desc> /from <datetime> /to <datetime>` | `ev` | Add an event                              |
-| `mark <number(s)>`                             | `m`  | Mark one or more tasks as done            |
-| `unmark <number(s)>`                           | `um` | Unmark one or more tasks                  |
-| `delete <number(s)>`                           | `d`  | Delete one or more tasks                  |
-| `find <keyword>`                               | `f`  | Search tasks by keyword                   |
-| `on <date>`                                    | `o`  | List tasks on a specific date             |
-| `sort /by <field> /order <a\|d>`                | `so` | View tasks sorted (non-destructive)       |
-| `edit <number> [fields]`                       | `ed` | Edit one or more fields of a task         |
-| `duplicate <number> [fields]`                  | `dp` | Copy a task, optionally overriding fields |
-| `tag <number(s)> <tag>`                        | `tg` | Add a tag to one or more tasks            |
-| `untag <number(s)> <tag>`                      | `ut` | Remove a tag from one or more tasks       |
-| `priority <number(s)> <level>`                 | `p`  | Set priority on one or more tasks         |
-| `archive`                                      | `a`  | Archive all tasks and start fresh         |
-| `stats`                                        | `st` | View task list statistics                 |
-| `undo`                                         | `un` | Undo the last change to the task list     |
-| `help`                                         | `h`  | Show all commands                         |
-| `bye`                                          | `b`  | Exit LittleR                              |
+| Part | Meaning |
+| --- | --- |
+| `2.` | Task number, used in commands such as `mark 2` |
+| `[D]` | Type: `[T]` to-do, `[D]` deadline, `[E]` event |
+| `[X]` | Status: `[X]` done, `[ ]` not done |
+| `[high]` | Priority, if set |
+| `#work` | Tags, if any |
+
+> **Use the numbers from `list`.** `find`, `on` and `sort` number their own results from 1, and those numbers may
+> belong to different tasks. Run `list` before you `mark`, `edit` or `delete`.
+
+---
+
+## Command summary
+
+Replace the words in `<angle brackets>`. Parts in `[square brackets]` are optional.
+Type command words in lowercase.
+
+| Command | Short | What it does |
+| --- | --- | --- |
+| `todo <description>` | `t` | Add a to-do |
+| `deadline <description> /by <date>` | `dl` | Add a deadline |
+| `event <description> /from <date> /to <date>` | `ev` | Add an event |
+| `list` | `l` | List all tasks |
+| `find <keyword>` | `f` | Search descriptions |
+| `on <date>` | `o` | List deadlines and events on a date |
+| `sort /by <field> /order <a or d>` | `so` | Show tasks in sorted order |
+| `stats` | `st` | Show task counts |
+| `mark <numbers>` | `m` | Mark tasks as done |
+| `unmark <numbers>` | `um` | Mark tasks as not done |
+| `priority <numbers> <level>` | `p` | Set priority to `low`, `medium` or `high` |
+| `tag <numbers> <tag>` | `tg` | Add a tag |
+| `untag <numbers> <tag>` | `ut` | Remove a tag |
+| `edit <number> <fields>` | `ed` | Change parts of a task |
+| `duplicate <number> [fields]` | `dp` | Copy a task |
+| `delete <numbers>` | `d` | Delete tasks |
+| `undo` | `un` | Reverse the last change |
+| `archive` | `a` | Move all tasks to an archive file |
+| `help` | `h` | Show all commands |
+| `bye` | `b` | Exit |
+
+`<numbers>` means one or more task numbers separated by spaces, such as `1 3 4`. If any number is wrong, nothing changes.
+
+---
+
+## Dates and times
+
+| Format | Example | Notes |
+| --- | --- | --- |
+| `d-M-yyyy` | `6-8-2026` | Day, month, year |
+| `yyyy-M-d` | `2026-8-6` | Year, month, day |
+| Weekday | `Mon`, `tue` | The next such day after today. Use three letters. |
+
+To include a time, add it in 24-hour `HHmm` form: `6-8-2026 1400` or `Fri 1800`.
 
 ---
 
 ## Features
 
-### Listing all tasks — `list`
+### Adding tasks: `todo`, `deadline`, `event`
 
-Shows all tasks with their index numbers, type, status, priority, and tags.
+- **To-do**, a task without a date: `todo read book`
 
-![list</code> command](image/README/list.png)
+  ![Adding a to-do](image/README/todo.png)
 
-![list</code> short form](image/README/list_shortform.png)
+- **Deadline**, a task due by a date: `deadline return book /by 2-12-2019 1800`
 
-Task type: `[T]` To-do · `[D]` Deadline · `[E]` Event
-Status: `[X]` Done · `[ ]` Pending
+  ![Adding a deadline](image/README/deadline.png)
+
+- **Event**, with a start before its end: `event team meeting /from 6-8-2026 1400 /to 6-8-2026 1600`
+
+  ![Adding an event](image/README/event.png)
+
+If the new task looks the same as an existing one, LittleR still adds it but warns you:
+
+![A warning that the new event looks like a duplicate](image/README/event_shortform.png)
+
+### Listing all tasks: `list`
+
+![Listing all tasks](image/README/list.png)
+
+### Marking tasks: `mark`, `unmark`
+
+Example: `mark 1 3`
+
+![Marking two tasks as done](image/README/mark.png)
+
+![Unmarking two tasks with the short form um](image/README/unmark_shortform.png)
+
+### Deleting tasks: `delete`
+
+Example: `delete 2 3`. The tasks after a deleted one move up, so their numbers change.
+
+![Deleting two tasks](image/README/delete.png)
+
+### Searching: `find`
+
+Finds the keyword anywhere in a description, ignoring upper and lower case. `find ok` finds "read book".
+
+![Searching for a keyword](image/README/find.png)
+
+### Listing tasks on a date: `on`
+
+- `on 6-8-2026` lists deadlines due that day and events lasting past that day.
+- `on 6-8-2026 1500` lists what is happening at that time.
+
+![Listing tasks at a date and time](image/README/on.png)
+
+> **Known gaps:** with only a date, `on` leaves out an event on its last day, which includes events that start and end
+> on the same day. With a time, it can miss an event lasting several days if the time is outside its daily start and
+> end times.
+
+### Setting priority: `priority`
+
+Example: `priority 1 4 high`. You can change a priority later, but not remove it.
+
+![Setting the priority of tasks](image/README/priority.png)
+
+### Tagging: `tag`, `untag`
+
+Example: `tag 4 6 work`. Tags are saved in lowercase, may contain spaces, and are shown with a `#`.
+Avoid commas: a tag with a comma becomes two tags after a restart.
+
+![Tagging two tasks](image/README/tag.png)
+
+![Removing a tag with the short form ut](image/README/untag_shortform.png)
+
+### Sorting: `sort`
+
+Shows your tasks in order **without** changing the saved list. Example: `sort /by priority /order d`
+
+| `/by` | `/order a` | `/order d` |
+| --- | --- | --- |
+| `date` | Earliest first, to-dos last | To-dos first, then latest first |
+| `name` | A to Z | Z to A |
+| `priority` | Low to high, no priority last | High to low, no priority last |
+| `tag` | A to Z by first tag, untagged last | Untagged first, then Z to A |
+
+Events are sorted by their start.
+
+![Sorting by priority, highest first](image/README/sort.png)
+
+### Editing a task: `edit`
+
+Give only the fields you want to change. Example: `edit 3 /name return book early /by 10-12-2019`
+
+| Field | Works on |
+| --- | --- |
+| `/name <new description>` | All tasks |
+| `/by <new date>` | Deadlines |
+| `/from <new date>` | Events |
+| `/to <new date>` | Events |
+
+![Editing the name and due date of a deadline](image/README/edit.png)
+
+### Duplicating a task: `duplicate`
+
+Copies a task with its priority and tags. The copy is never marked as done. Add the same fields as `edit` to change
+the copy: `duplicate 3 /name borrow new book /by 5-1-2027`
+
+![Duplicating a task with a new name and date](image/README/duplicate.png)
+
+### Undoing a change: `undo`
+
+Reverses the last command that changed your tasks. You can go back **one** step only, and not after a restart.
+
+![Undoing a deletion](image/README/undo.png)
+
+### Viewing statistics: `stats`
+
+![Statistics by type, status, priority and tags](image/README/stats.png)
+
+### Archiving: `archive`
+
+Moves all tasks to an [archive file](#your-data) so that you can start fresh. Archiving again adds to the same file.
+
+![Archiving all tasks](image/README/archive.png)
+
+> LittleR has no command to bring archived tasks back. Use `undo` straight away if you archived by mistake. The archive
+> file keeps its copy.
+
+### Getting help: `help`
+
+![The list of commands shown by help](image/README/help.png)
+
+### Exiting: `bye`
+
+Shows a goodbye message, then closes the window.
+
+![The goodbye message](image/README/bye.png)
 
 ---
 
-### Adding tasks
+## Your data
 
-#### To-do — `todo`
+LittleR saves after every change, so there is no save command. By default the files are in a `data` folder inside the
+folder you run LittleR **from**:
 
-![todo</code> command](image/README/todo.png)
+| File | Contents |
+| --- | --- |
+| `littler.txt` | Your current tasks |
+| `littler.txt.archive` | Tasks you archived |
+| `littler.txt.backup1`, `backup2`, … | Copies made when a save file was damaged |
 
-![todo</code> short form](image/README/todo_shortform.png)
+- **Move to another computer:** close LittleR and copy the `data` folder.
+- **Use another file:** give its path when starting, such as `java -jar LittleR.jar work/tasks.txt`. This lets you keep
+  separate lists.
+- **Avoid editing the files by hand.** If parts cannot be read, LittleR loads what it can, warns you at startup and
+  keeps a copy of the original.
 
-#### Deadline — `deadline`
-
-![deadline</code> command](image/README/deadline.png)
-
-![deadline</code> short form](image/README/deadline_shortform.png)
-
-#### Event — `event`
-
-The start date/time must be strictly before the end date/time.
-
-![event</code> command](image/README/event.png)
-
-![event</code> short form](image/README/event_shortform.png)
-
-> LittleR will warn you if the task you are adding looks identical to one that already exists.
+> Release v0.3 does not have the damaged-file backup and warning, and its `sort /by priority` gives no reply if two or
+> more tasks have no priority. To get these fixes before the next release,
+> [run the newest code](https://github.com/LittleLittleLittleR/ip#try-it).
 
 ---
 
-### Marking and unmarking — `mark` / `unmark`
+## Problems and answers
 
-Accepts one or more task numbers at once.
+**My tasks are gone.** You probably started LittleR from a different folder. Start it from the folder that has your
+`data` folder.
 
-![mark</code> command](image/README/mark.png)
+**The terminal shows warnings about JavaFX or restricted methods.** You can ignore them if the window opens.
 
-![unmark</code> short form](image/README/unmark_shortform.png)
+**`UnsupportedClassVersionError` appears.** Your Java is older than 25. Install Java 25 and check with `java -version`.
 
----
+**It doesn't start on a Mac with an Apple chip.** The JavaFX files inside the JAR are for Intel Macs. Try a Java 25 build
+that includes JavaFX, such as [Azul Zulu JDK FX](https://www.azul.com/downloads/?package=jdk-fx).
 
-### Deleting tasks — `delete`
+**"Invalid command" appears.** Check the spelling, and type the command word in lowercase with no space before it.
 
-Accepts one or more task numbers. All indices are validated before any deletion occurs.
+**Something else is wrong.** Tell us in the [issue tracker](https://github.com/LittleLittleLittleR/ip/issues).
 
-![delete</code> command](image/README/delete.png)
-
-![delete</code> short form](image/README/delete_shortform.png)
-
----
-
-### Searching — `find`
-
-Case-insensitive keyword search across all task descriptions, includes partial search.
-
-![find</code> command](image/README/find.png)
-
-![find</code> short form - partial search](image/README/find_shortform_partial.png)
-
----
-
-### Listing tasks on a date — `on`
-
-Shows deadlines due on that date and events occurring on that date.
-
-![on</code> command](image/README/on.png)
-
----
-
-### Setting priority — `priority`
-
-Sets the priority level on one or more tasks at once.
-
-Accepted levels: `low`, `medium`, `high`
-
-![priority</code> command](image/README/priority.png)
-
----
-
-### Tagging — `tag` / `untag`
-
-Adds or removes a tag from one or more tasks. Tags are stored in lowercase and display with a `#` prefix.
-
-![tag</code> command](image/README/tag.png)
-
-![untag</code> short form](image/README/untag_shortform.png)
-
----
-
-### Sorting — `sort`
-
-Displays tasks in sorted order **without** changing the saved list.
-
-| `/by` field | Sorts by                                            |
-| ------------- | --------------------------------------------------- |
-| `date`      | Due date / event start (tasks with no date go last) |
-| `name`      | Description, alphabetically                         |
-| `priority`  | Priority level (tasks with no priority go last)     |
-| `tag`       | First tag alphabetically (untagged tasks go last)   |
-
-`/order a` = ascending · `/order d` = descending
-
-![sort</code> command](image/README/sort.png)
-
-![sort</code> short form](image/README/sort_shortform.png)
-
----
-
-### Editing a task — `edit`
-
-Updates one or more fields of an existing task. Only include the fields you want to change.
-
-| Flag                        | Applies to     |
-| --------------------------- | -------------- |
-| `/name <new description>` | All task types |
-| `/by <new datetime>`      | Deadlines only |
-| `/from <new datetime>`    | Events only    |
-| `/to <new datetime>`      | Events only    |
-
-![edit</code> command](image/README/edit.png)
-
-![edit</code> short form](image/README/edit_shortform.png)
-
----
-
-### Duplicating a task — `duplicate`
-
-Creates a copy of an existing task (always starts unmarked), optionally overriding fields using the same flags as `edit`.
-
-![duplicate</code> command](image/README/duplicate.png)
-
-![duplicate</code> short form](image/README/duplicate_shortform.png)
-
----
-
-### Undoing the last change — `undo`
-
-Reverts the most recent command that modified the task list (e.g. add, delete, mark, edit).
-View-only commands (`list`, `find`, `sort`, `stats`) are not counted. Only one level of undo is supported.
-
-![undo</code> command](image/README/undo.png)
-
----
-
-### Viewing statistics — `stats`
-
-Shows a breakdown of your task list by type, status, priority, and tags.
-
-![stats</code> command](image/README/stats.png)
-
----
-
-### Archiving — `archive`
-
-Saves all current tasks to a backup file and clears the list so you can start fresh. The backup is stored alongside your data file.
-
-![archive</code> command](image/README/archive.png)
-
----
-
-### Getting help — `help`
-
-Shows the full list of available commands and accepted date/time formats directly in the chat.
-
-![help</code> command](image/README/help.png)
-
----
-
-### Exiting — `bye`
-
-Closes LittleR after a short delay.
-
-![bye</code> command](image/README/bye.png)
-
----
-
-### Data Storage
-
-LittleR saves your tasks automatically to `./data/littler.txt` after every change — no manual saving needed. The file is created when you add your first task.
-
-> Do not edit the data file manually. If parts of it cannot be read, LittleR loads what it can, shows a warning at startup, and keeps a copy of the original file next to it (e.g. `littler.txt.backup1`).
+Want to change the code? See the
+[Developer Guide](https://github.com/LittleLittleLittleR/ip/blob/master/docs/DeveloperGuide.md).

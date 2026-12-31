@@ -180,6 +180,15 @@ public class UI {
     }
 
     /**
+     * Displays a header message preceding a sorted list of tasks.
+     *
+     * @return a header string indicating that sorted tasks will be listed
+     */
+    public static String sortResultsHeader() {
+        return "Tasks in sorted order:";
+    }
+
+    /**
      * Displays a single task formatted with its specific index number.
      *
      * @param index the 1-based index of the task

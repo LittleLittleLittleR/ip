@@ -207,7 +207,7 @@ public class LittleR {
     }
 
     /**
-     * Prints all tasks sorted by the specified criteria and order.
+     * Prints all tasks sorted by the specified criteria and order, each with its number in the full list.
      *
      * @param sortRequest the sort request containing the criteria and order
      * @return a formatted string of sorted tasks
@@ -230,7 +230,10 @@ public class LittleR {
                 sorted = tasks.getSortedByName(descending);
                 break;
         }
-        return UI.taskList(sorted);
+        StringBuilder output = new StringBuilder();
+        output.append(UI.sortResultsHeader()).append("\n");
+        appendTaskLines(output, sorted);
+        return output.toString();
     }
 
     /**
@@ -245,7 +248,7 @@ public class LittleR {
             return UI.noMatchingTasksFound();
         }
         StringBuilder output = new StringBuilder();
-        output.append(UI.findResultsHeader());
+        output.append(UI.findResultsHeader()).append("\n");
         appendTaskLines(output, matches);
         return output.toString();
     }
@@ -258,7 +261,7 @@ public class LittleR {
      */
     private String printTasksOnDate(ParsedDateTime dateInput) {
         StringBuilder output = new StringBuilder();
-        output.append(UI.tasksOnDateHeader(dateInput));
+        output.append(UI.tasksOnDateHeader(dateInput)).append("\n");
 
         ArrayList<Task> matches = tasks.getTasksOn(dateInput);
         if (matches.isEmpty()) {
@@ -269,14 +272,16 @@ public class LittleR {
     }
 
     /**
-     * Appends a formatted list of tasks to the provided StringBuilder, each with its index.
+     * Appends one line per task to the provided StringBuilder. Each task keeps its number from the
+     * full list, not its position in these results, so that the number shown is safe to use in
+     * commands such as {@code delete}.
      *
      * @param output the StringBuilder to append the task lines to
-     * @param taskList the list of tasks to format and append
+     * @param results the tasks to show, all of which must be in the full task list
      */
-    private void appendTaskLines(StringBuilder output, ArrayList<Task> taskList) {
-        for (int i = 0; i < taskList.size(); i++) {
-            output.append(UI.taskWithIndex(i + 1, taskList.get(i)));
+    private void appendTaskLines(StringBuilder output, ArrayList<Task> results) {
+        for (Task task : results) {
+            output.append(UI.taskWithIndex(tasks.getTaskNumber(task), task)).append("\n");
         }
     }
 

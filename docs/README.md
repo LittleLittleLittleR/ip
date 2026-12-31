@@ -43,8 +43,10 @@ deadlines and events, with priorities, tags, sorting and search. Your tasks stay
 | `[high]` | Priority, if set |
 | `#work` | Tags, if any |
 
-> **Use the numbers from `list`.** `find`, `on` and `sort` number their own results from 1, and those numbers may
-> belong to different tasks. Run `list` before you `mark`, `edit` or `delete`.
+> **A task has the same number everywhere.** `find`, `on` and `sort` show the numbers from `list`, so you can use them
+> straight away. Search again after you delete a task, because the tasks after it move up.
+>
+> In release v0.3, these three still count their results from 1, so run `list` before you `mark`, `edit` or `delete`.
 
 ---
 
@@ -133,6 +135,7 @@ Example: `delete 2 3`. The tasks after a deleted one move up, so their numbers c
 ### Searching: `find`
 
 Finds the keyword anywhere in a description, ignoring upper and lower case. `find ok` finds "read book".
+Results keep their numbers from `list`, so you can `mark` or `delete` a task right after finding it.
 
 ![Searching for a keyword](image/README/find.png)
 
@@ -164,7 +167,7 @@ Avoid commas: a tag with a comma becomes two tags after a restart.
 
 ### Sorting: `sort`
 
-Shows your tasks in order **without** changing the saved list. Example: `sort /by priority /order d`
+Shows your tasks in order **without** changing the saved list or the task numbers. Example: `sort /by priority /order d`
 
 | `/by` | `/order a` | `/order d` |
 | --- | --- | --- |

@@ -186,6 +186,23 @@ public class TaskList {
     }
 
     /**
+     * Returns the 1-based number that commands use to refer to the given task.
+     * Compares with {@code ==} because {@code equals} treats two tasks with the same details as equal,
+     * which would give the second of two duplicates the number of the first.
+     *
+     * @param task a task that is in this list
+     * @return the task's number in the full list
+     */
+    public int getTaskNumber(Task task) {
+        for (int i = 0; i < tasks.size(); i++) {
+            if (tasks.get(i) == task) {
+                return i + 1;
+            }
+        }
+        throw new IllegalArgumentException("The task is not in this list.");
+    }
+
+    /**
      * Returns the most recently added task in the list.
      *
      * @return the last task in the task list
